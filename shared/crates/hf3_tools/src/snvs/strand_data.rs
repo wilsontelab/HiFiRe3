@@ -16,8 +16,7 @@ pub struct SourceStrand {
     pub qual: Vec<PhredQual>
 }
 impl SourceStrand {
-    /// Create a new empty SourceStrand of a duplex read. This is replaced
-    /// later in place from a BamRecord, so needs no capacity.
+    /// Create a new empty SourceStrand of a duplex read. 
     pub fn new() -> Self {
         Self {
             seq:  Vec::new(),
@@ -40,8 +39,7 @@ pub struct SourceStrands {
 impl SourceStrands {
 
     /// Create a new empty SourceStrands object for both strands of an as yet
-    /// undetermined set of working reads. Reserve the minimal capacity they
-    /// will are expected to require.
+    /// undetermined set of working reads.
     pub fn new(worker: &SnvChromWorker, re_fragments: &Vec<ReFragment>) -> Self{
         let mut source_strands = Self {
             by_read: FxHashMap::default(),

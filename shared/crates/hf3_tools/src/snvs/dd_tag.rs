@@ -115,7 +115,7 @@ impl SnvChromWorker {
         let mut offset0: usize = 0;
         let mut chars = read.dd.chars();
         let mut op = chars.next().unwrap();
-        let mut val: String = String::with_capacity(128);
+        let mut val: String = String::default();
         while let Some(char) = chars.next() {
             if char.is_alphanumeric() {
                 val.push(char);

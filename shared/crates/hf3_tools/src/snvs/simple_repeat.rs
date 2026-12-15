@@ -55,7 +55,7 @@ impl SimpleRepeats {
         rmsk_simple_repeats_bed: &str,
         trf_simple_repeats_bed:  &str,
     ) -> Self {
-        let mut tmp_repeats: Vec<SimpleRepeat> = Vec::with_capacity(1_000_000);
+        let mut tmp_repeats: Vec<SimpleRepeat> = Vec::with_capacity(1_028);
 
         // load homopolymer runs; this is more sensitive than RepeatMasker
         let tid = tool.fa.fai().tid(chrom).expect("Cannot find homopolymer {chrom}");
@@ -124,7 +124,7 @@ impl SimpleRepeats {
             repeats:     simple_repeats,
             by_fragment: FxHashMap::default(),
         };
-        value.by_fragment.reserve(4096);
+        value.by_fragment.reserve(1028);
         value
     }
 

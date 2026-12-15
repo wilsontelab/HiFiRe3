@@ -89,8 +89,7 @@ impl FragmentReads {
 
     /// Create a new FragmentReads HashMap.
     pub fn new() -> Self{
-        let mut instances = FxHashMap::default();
-        instances.reserve(4096); // about 16 Mb of ReFragments to start out
+        let instances = FxHashMap::default();
         Self{instances}
     }
     
@@ -102,7 +101,7 @@ impl FragmentReads {
         let read_instance= ReadInstance::from_aln(aln);
         self.instances
             .entry(re_fragment)
-            .or_insert_with(|| Vec::with_capacity(8))
+            .or_insert_with(Vec::new)
             .push(read_instance);  
         1
     }
@@ -162,8 +161,7 @@ impl FragmentVariants {
 
     /// Create a new FragmentVariants map.
     pub fn new() -> Self{
-        let mut variant_map = FxHashMap::default();
-        variant_map.reserve(128);
+        let variant_map = FxHashMap::default();
         Self{
             n_reads: 0,
             variant_map,

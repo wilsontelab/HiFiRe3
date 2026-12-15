@@ -33,7 +33,7 @@ impl HaplotypeConsensuses {
     /// SnvChromWorker.
     pub fn new() -> Self {
         let mut cache = FxHashMap::default();
-        cache.reserve(8192);
+        cache.reserve(1028);
         Self{ cache }
     }
 

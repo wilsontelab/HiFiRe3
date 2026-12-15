@@ -105,13 +105,13 @@ pub struct VariantsTally {
 }
 impl VariantsTally {
 
-    /// Create a new empty VariantsTally object. On tally is instantiated per 
+    /// Create a new empty VariantsTally object. One tally is instantiated per 
     /// SnvChromWorker.
     pub fn new() -> Self {
         let mut tally = FxHashMap::default();
-        tally.reserve(1_048_576);
+        tally.reserve(1028);
         let mut clonal = FxHashSet::default();
-        clonal.reserve(1_048_576);
+        clonal.reserve(1028);
         Self{ tally, clonal }
     }
 

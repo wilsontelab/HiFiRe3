@@ -45,9 +45,9 @@ impl AlignmentEncoding {
             n_ins:       0, // not included as part of n_bases
             n_masked:    0,
             sample_bit:  0,
-            encoding:    String::with_capacity(256),
-            insertion:   Vec::with_capacity(256), // each encodes the same number of ref bases
-            qname:       String::with_capacity(64),
+            encoding:    String::default(),
+            insertion:   Vec::default(), // each encodes the same number of ref bases
+            qname:       String::default(),
         }
     }
 
@@ -229,9 +229,9 @@ impl FragmentHaplotypes {
     /// instantiated per SnvChromWorker.
     pub fn new() -> Self{
         let mut encodings = FxHashMap::default();
-        encodings.reserve(4096); // about 16 Mb of ReFragments to start out
+        encodings.reserve(1028);
         let mut variants = FxHashMap::default();
-        variants.reserve(4096); // about 16 Mb of ReFragments to start out
+        variants.reserve(1028);
         Self{ encodings, variants }
     }
 
@@ -243,7 +243,7 @@ impl FragmentHaplotypes {
         encoding:    AlignmentEncoding
     ) {
         self.encodings.entry((*re_fragment, haplotype))
-            .or_insert_with(|| Vec::with_capacity(8))
+            .or_insert_with(Vec::new)
             .push(encoding);          
     }
 
@@ -255,7 +255,7 @@ impl FragmentHaplotypes {
         variant:     Variant,
     ) {
         self.variants.entry((*re_fragment, haplotype))
-            .or_insert_with(|| Vec::with_capacity(8))
+            .or_insert_with(Vec::new)
             .push(variant);          
     }
 

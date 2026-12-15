@@ -106,11 +106,11 @@ pub struct VariantReadsTally {
 }
 impl VariantReadsTally {
 
-    /// Create a new empty VariantReadsTally object. On tally is instantiated  
+    /// Create a new empty VariantReadsTally object. One tally is instantiated  
     /// per SnvChromWorker.
     pub fn new() -> Self {
         let mut tally = FxHashMap::default();
-        tally.reserve(0x10000);
+        tally.reserve(1028);
         Self{ tally }
     }
 
