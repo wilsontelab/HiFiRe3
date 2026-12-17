@@ -217,7 +217,9 @@ impl SnvChromWorker {
             None, 
             Some(&MM_F_NO_PRINT_2ND), 
             None
-        ).expect("Minimap2 failed at str_on_hap")[0];
+        ).expect("Minimap2 failed at str_on_hap");
+        if str_on_hap.is_empty() { return false; };
+        let str_on_hap = &mut str_on_hap[0];
         let Some(aln) = &str_on_hap.alignment else { return false; };
         let Some(cs) = &aln.cs else { return false; }; // never expected to fail
 
